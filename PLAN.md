@@ -319,3 +319,12 @@ README's count of F10's declarations set right after fea6bb7). Release run 45620
 pages build, pages deploy); it published 17 assets, the 15 posters, `pins.json` and `SHA256SUMS`. `verify-release.py
 v0.2.0`: the 15 posters match the tree at the tag by their checksums, `pins.json` names the tag, and the site serves
 v0.2.0. On the site, F10 is served as `image/svg+xml`, 2,261,176 bytes, with its 6,121 links, and the index lists it.
+
+Done, v0.2.1 (2026.11.27): PATCH, the site's page as `diagrams/README.md` rewritten, signed and pushed by the custodian
+on 76c8ae3. Release run 45996345015 passed (tag, check, release, pages build, pages deploy); it published 17 assets,
+the 15 posters, `pins.json` and `SHA256SUMS`. `verify-release.py v0.2.1`: the 15 posters match the tree at the tag by
+their checksums, `pins.json` names the tag, and the site serves v0.2.1. The 15 posters and `manifest.json` are
+v0.2.0's, byte for byte: between the two tags only `README.md` differs under `diagrams/`. The tag's signature is good
+by `git verify-tag`, made with the custodian's key, and GitHub reports the tag verified. On the site, the page's 15
+poster links are each served as `image/svg+xml`, and its links to NOTICE and TEXT.md open GitHub at the tag (each
+requested, none looked at in a browser). Checked on 2026.11.28.
