@@ -376,3 +376,15 @@ v0.2.0's, byte for byte: between the two tags only `README.md` differs under `di
 by `git verify-tag`, made with the custodian's key, and GitHub reports the tag verified. On the site, the page's 15
 poster links are each served as `image/svg+xml`, and its links to NOTICE and TEXT.md open GitHub at the tag (each
 requested, none looked at in a browser). Checked on 2026.11.28.
+
+Done, v0.3.0 (2026.12.03): MINOR, Phase 5's F11 and F12, signed and pushed by the custodian on f4800b1, the merge of
+pull request 8, whose tree is the one its check passed on. Release run 47082773229 passed (tag, check, release, pages
+build, pages deploy), and its check was the third run of the step that counts the tactic steps again, after the pull
+request's (47081208634) and main's (47082733313): each gave the committed bytes. It published 19 assets, the 17
+posters, `pins.json` and `SHA256SUMS`. `verify-release.py v0.3.0`: the 17 posters match the tree at the tag by their
+checksums, `pins.json` names the tag, and the site serves v0.3.0. `pins.json` is the first to hold five hashes, each
+the value `diagrams/src/vp.py` has at the tag. The 15 posters of v0.2.1 have the same checksums in v0.3.0. The tag's
+signature is good by `git verify-tag`, made with the custodian's key, and GitHub reports the tag verified; its message
+is the draft, unchanged. On the site, F11 and F12 are served as `image/svg+xml`, 371,730 and 536,324 bytes, with their
+66 and 327 links, and the index lists the 17 posters (the two requested, no link clicked in a browser). Checked on
+2026.12.03.
