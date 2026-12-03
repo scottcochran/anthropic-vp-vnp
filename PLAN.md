@@ -21,6 +21,11 @@
   each phase's done note records by hand. The plugin pin is moved deliberately, like `FM_COMMIT`. `sources.yml`
   checks daily whether formal-math's main has commits after `FM_COMMIT` that touch vp-vnp, or has lost the pin; it
   only reports, since every file is read at the pin and nothing drawn changes until the pin moves.
+- **The plugin is held to a release** (2026.12.03). `PROOF_POSTERS_COMMIT = 3306a66`, the commit of the tag
+  `proof-posters-v0.5.0`, the plugin's first tagged release; and `.claude/settings.json` holds a session's plugin to
+  the same tag, by a `ref` on the marketplace's source, where it followed riemann-diagrams' main before. The two move
+  together, and nothing checks that they agree. 0.5.0 adds one skill, reading-tactics, to the six of 0.4.2; the three
+  scripts CI runs, and `verify-release.py` and `release-facts.py`, are the same files at both, by their git hashes.
 - **A merge into main needs the posters check** (2026.11.25). The ruleset "main: posters must pass" (id 28073225)
   requires `regenerate`, the posters job, from GitHub Actions; a branch need not be up to date with main. The admin
   role bypasses it, so the custodian still pushes to main directly, and posters runs on that push. It names the job:

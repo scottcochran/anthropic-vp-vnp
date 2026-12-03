@@ -1,7 +1,7 @@
 {
   "extraKnownMarketplaces": {
     "riemann-diagrams": {
-      "source": { "source": "github", "repo": "scottcochran/riemann-diagrams" }
+      "source": { "source": "github", "repo": "scottcochran/riemann-diagrams", "ref": "proof-posters-v0.5.0" }
     }
   },
   "enabledPlugins": {

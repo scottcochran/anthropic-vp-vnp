@@ -85,7 +85,7 @@ Standard library only, Python 3.12 or later. The source is the vp-vnp folder of 
 (`.github/workflows/posters.yml`, on every push to main and every pull request) checks formal-math out at the pin,
 regenerates the posters and fails on any byte that differs, then runs the proof-posters plugin's
 `check-expectations.py --strict`, `check-links.py` and `determinism.py` from riemann-diagrams at
-`PROOF_POSTERS_COMMIT` (proof-posters 0.4.2). A daily run (`.github/workflows/sources.yml`) fails when formal-math's
+`PROOF_POSTERS_COMMIT` (proof-posters 0.5.0). A daily run (`.github/workflows/sources.yml`) fails when formal-math's
 main has commits after `FM_COMMIT` that touch vp-vnp, or when the pin is no longer on main; it only reports, and the
 pin is moved by hand (proof-posters:moving-pins).
 

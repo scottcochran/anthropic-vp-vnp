@@ -196,7 +196,7 @@ The source is the vp-vnp folder of a formal-math checkout: `../vp-np` by default
 formal-math at `FM_COMMIT`, regenerates every poster with Python 3.12, and fails if the generator prints a `WARNING`
 or `ERROR`, if any committed SVG differs from the regenerated one, or if a poster is regenerated that is not
 committed. It then runs the proof-posters plugin's checks from riemann-diagrams at `PROOF_POSTERS_COMMIT`
-(proof-posters 0.4.2): `check-expectations.py --strict` (every recorded name is a literal, assigned once and read),
+(proof-posters 0.5.0): `check-expectations.py --strict` (every recorded name is a literal, assigned once and read),
 `check-links.py` (every link lands) and `determinism.py` (two rounds, `PYTHONHASHSEED` 0 and 1, the same bytes). So a
 pull request that moves the pin without regenerating fails, and one that regenerates passes.
 `.github/workflows/sources.yml` runs daily and fails when formal-math's main has commits after `FM_COMMIT` that touch
