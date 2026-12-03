@@ -6,7 +6,9 @@ This repository is dual-licensed by content type.
 Source code and tooling -- the poster generator and its modules (diagrams/gen-diagrams.py and diagrams/src/*.py),
 the tools (tools/), the CI workflow (.github/) and the repository's configuration -- are licensed under the Apache
 License, Version 2.0. See LICENSE. diagrams/src/lib.py, metrics.py and tools/build-fonts.py are taken from
-riemann-diagrams (Apache-2.0, same author).
+riemann-diagrams (Apache-2.0, same author); diagrams/src/tactics.py is adapted from its file of that name, and
+diagrams/src/tactic-families.toml is a copy of the families.toml of its proof-posters plugin. diagrams/src/
+lean-tactics.json is the output of that plugin's count-tactics.py on the Lean source named below.
 
 Documentation -- the Markdown (.md) prose and the rendered posters (diagrams/*.svg), to the extent that they are this
 repository's own work -- is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).

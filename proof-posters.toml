@@ -8,7 +8,8 @@ custodian = "scottcochran"            # the only account that signs and pushes r
 default_branch = "main"
 plan = "PLAN.md"                      # decisions, the release table, and a done note per phase
 poster_skill = "drawing-posters"      # this repository's own skill for adding or reworking a poster (.claude/skills/)
-docs = ["README.md", "diagrams/README.md", "diagrams/TEXT.md", "tools/paper-facts/README.md", "tools/lean-uses/README.md"]
+docs = ["README.md", "diagrams/README.md", "diagrams/TEXT.md", "tools/paper-facts/README.md", "tools/lean-uses/README.md",
+        "tools/lean-tactics/README.md"]
 
 [build]
 regenerate = ["uv run python diagrams/gen-diagrams.py"]
@@ -29,7 +30,8 @@ expected_names = ["EXPECTED", "DIRECT", "BORNE", "LEAN_ONLY", "CASES", "COUNTS",
                   "BEYOND_TABLE3", "UNIVERSES", "STRONGER", "DIFFERENCES", "GLOSSARY", "RENAMES", "IN_NAMES",
                   "IN_TEXT", "N_REFS", "N_CITATIONS", "CITED", "EXPORT_ONLY", "OUTSIDE", "TEXT_ONLY",
                   "KIND_DIFFERS", "LEAN_COUNTS", "SECTIONS_ADDED", "MODULES_COUNTS", "READINGS_DIFFER",
-                  "RULE_FALSE", "RULE_MISSED", "UNDER_DIFFERS", "GROUPS", "ACROSS"]
+                  "RULE_FALSE", "RULE_MISSED", "UNDER_DIFFERS", "GROUPS", "ACROSS", "TOTALS", "FINDINGS",
+                  "LACKING", "MISREAD", "HISTOGRAM", "LONGEST", "STEPS_UNDER", "UNNAMED", "NOT_NAMED"]
 # The expected_names whose change makes a release MINOR (PLAN.md, "Releases").
 minor_names = ["EXPECTED", "CLAIMS"]
 
@@ -58,6 +60,12 @@ meta = "tools/lean-uses/meta.json"
 name = "LEAN_MODULES_SHA256"
 file = "diagrams/src/lean-modules.json"
 meta = "tools/lean-uses/meta-modules.json"
+
+# Counted from the source text by the plugin's count-tactics.py, in under a second; CI counts it again and compares.
+[[pins.derived]]
+name = "LEAN_TACTICS_SHA256"
+file = "diagrams/src/lean-tactics.json"
+meta = "tools/lean-tactics/meta.json"
 
 [[pins.reread]]
 name = "PAPER_SHA256"

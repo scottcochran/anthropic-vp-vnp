@@ -10,7 +10,9 @@ lines. The second is three parts of the paper: Table 1, its map of the sections;
 theorems for each numbered statement; and the statement headers. These are read from `paper.pdf` once, into
 `diagrams/src/paper-facts.json`, which is pinned by its hash. The formal-math README says of the paper and the
 formalization: "Both were written by AI models, and no human mathematician has checked the proof." These posters do
-not check it either.
+not check it either. Two posters, F11 and F12, also read the tactic steps written in that text, counted from it
+by the proof-posters plugin's `count-tactics.py` into `diagrams/src/lean-tactics.json`: 45,647 steps, counted as
+words, with nothing elaborated.
 
 ## Posters
 
@@ -66,6 +68,14 @@ Open them on their own and zoom in.
 - [The proof file by file](diagrams/F10-files-2026.11.25.svg): all 323 Lean files, by library and by directory, each
   with its lines, its declarations (4,623 in all, each linked to its line at the pin), and the files it imports and is
   imported by. The counts on F2's library cards and F5's directory cards open the files they count here.
+- [How the proof is written](diagrams/F11-tactics-2026.11.25.svg): the 45,647 tactic steps of the Lean source,
+  counted from its text, by family and by word. Structure, rewriting and simp hold 81.7% of them. The 5 `sorry`
+  steps are all in `Challenge.lean`, which restates Solution's theorems, and no search was left in. Of the 79 words
+  no family holds, 10 are tactics the grouping lacks and 69 are names the count's rule misreads, 140 steps.
+- [Where the tactics are](diagrams/F12-tactic-areas-2026.11.25.svg): the same steps by library, directory, file and
+  statement. Nc holds 60.2% of them and Paper 28.7%. Half of the 2,958 declarations with a tactic block have fewer
+  than 8 steps, and the longest, `Paper.thm_onecut`, has 367. Under each of the 64 statements with a Lean theorem,
+  the steps of the declarations the elaborated Lean puts under it: 8,953 under Theorem J.3.
 
 What each poster checks is in [diagrams/README.md](diagrams/README.md). Which of a poster's words are quoted,
 computed or its own is in [diagrams/TEXT.md](diagrams/TEXT.md), and how the paper's tables were read is in
@@ -85,15 +95,16 @@ Standard library only, Python 3.12 or later. The source is the vp-vnp folder of 
 (`.github/workflows/posters.yml`, on every push to main and every pull request) checks formal-math out at the pin,
 regenerates the posters and fails on any byte that differs, then runs the proof-posters plugin's
 `check-expectations.py --strict`, `check-links.py` and `determinism.py` from riemann-diagrams at
-`PROOF_POSTERS_COMMIT` (proof-posters 0.5.0). A daily run (`.github/workflows/sources.yml`) fails when formal-math's
-main has commits after `FM_COMMIT` that touch vp-vnp, or when the pin is no longer on main; it only reports, and the
+`PROOF_POSTERS_COMMIT` (proof-posters 0.5.0), and counts the tactic steps again with the plugin's script, failing
+unless they are the committed ones byte for byte (`tools/lean-tactics/README.md`). A daily run
+(`.github/workflows/sources.yml`) fails when formal-math's main has commits after `FM_COMMIT` that touch vp-vnp, or when the pin is no longer on main; it only reports, and the
 pin is moved by hand (proof-posters:moving-pins).
 
 ## Releases
 
 A release is a signed version tag, pushed by the custodian; its workflow (`.github/workflows/release.yml`) checks the
 posters at the tag and publishes every SVG with `SHA256SUMS` and `pins.json`, which names the formal-math commit and the
-four pinned hashes, so that a poster can be cited by release (PLAN.md, Releases). The latest release is also served at
+five pinned hashes, so that a poster can be cited by release (PLAN.md, Releases). The latest release is also served at
 https://scottcochran.github.io/anthropic-vp-vnp/, where a poster opens in the browser.
 
 ## Licence

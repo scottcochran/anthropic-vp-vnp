@@ -1,6 +1,6 @@
 # Posters of Anthropic's *VP ≠ VNP over every field* and its Lean formalization
 
-Fifteen generated SVG posters of the paper and of the vp-vnp folder of
+Seventeen generated SVG posters of the paper and of the vp-vnp folder of
 [anthropics/formal-math](https://github.com/anthropics/formal-math/tree/main/vp-vnp), read at one pinned commit
 (`FM_COMMIT` in `src/vp.py`). They have clickable links, adapt to light and dark, and are meant to be opened on their
 own and zoomed.
@@ -9,7 +9,10 @@ Nothing here builds the Lean source. The posters read the Lean as text: every fi
 paper's Table 1, Table 3, statement headers and the statements of Sections 1 and 2 from `src/paper-facts.json`, which
 was read from `paper.pdf` once, outside the build. They read the uses between statements in the elaborated Lean from
 `src/lean-uses.json` and `src/lean-modules.json`, which were read once from a build of vp-vnp at the pin, also outside
-the build (`tools/lean-uses/README.md`). Each of these files is pinned by its hash.
+the build (`tools/lean-uses/README.md`). F11 and F12 read the tactic steps written in the source from
+`src/lean-tactics.json`, counted from the text at the pin by the proof-posters plugin's `count-tactics.py`
+(`tools/lean-tactics/README.md`): words in the text, with nothing elaborated. Each of these files is pinned by its
+hash.
 
 ## The posters
 
@@ -29,7 +32,8 @@ Three families; the table below names each poster.
 - View from different frames of reference: [F1](F1-paper-lean-2026.11.25.svg), [F2](F2-modules-2026.11.25.svg),
   [F3](F3-formalization-notes-2026.11.25.svg), [F4](F4-figure-1-2026.11.25.svg), [F5](F5-library-2026.11.25.svg),
   [F6](F6-differences-2026.11.25.svg), [F7](F7-vocabulary-2026.11.25.svg), [F8](F8-literature-2026.11.25.svg),
-  [F9](F9-text-lean-2026.11.25.svg), [F10](F10-files-2026.11.25.svg)
+  [F9](F9-text-lean-2026.11.25.svg), [F10](F10-files-2026.11.25.svg), [F11](F11-tactics-2026.11.25.svg),
+  [F12](F12-tactic-areas-2026.11.25.svg)
 
 [![The proof, section by section](R2-sections-2026.11.25.svg)](R2-sections-2026.11.25.svg)
 
@@ -50,8 +54,11 @@ Three families; the table below names each poster.
 | F8 | [The proof as literature](F8-literature-2026.11.25.svg) | The 134 references by decade, where each of the 185 citations stands, and each entry linked to its paper, from `src/papers.toml`. |
 | F9 | [The text against the Lean](F9-text-lean-2026.11.25.svg) | Every use between statements in the text reading and in the Lean reading (`src/lean-uses.json`), the uses only the Lean shows and the helper outside Paper behind each, and the second Lean reading, from the compiled modules (`src/lean-modules.json`), set against the first. |
 | F10 | [The proof file by file](F10-files-2026.11.25.svg) | Every one of the 323 Lean files, by library and by F5's directories: its lines, its declarations, each linked to its line at the pin, and the files it imports and is imported by. A header row per library and directory, which F2's and F5's counts open. |
+| F11 | [How the proof is written](F11-tactics-2026.11.25.svg) | The 45,647 tactic steps of the Lean source, counted from its text: the twelve families of the count's grouping with their steps, every word of each family with its steps and the words never used, the 30 words used most, the 5 `sorry` steps (all in `Challenge.lean`) and that no search was left in, and the 79 words no family holds, sorted into the 10 that are tactics and the 69 the rule misreads. Nothing is elaborated: a step is the word that opens it. |
+| F12 | [Where the tactics are](F12-tactic-areas-2026.11.25.svg) | The same steps by place: each library's steps and mix of families, the 24 directories of Nc and Ov, the 24 files with the most steps, how many steps a tactic block runs to, the 24 declarations with the most, the steps under each of the 64 statements with a Lean theorem (the declarations under it from `src/lean-uses.json`, as on F3), and the count's declarations against the ones F10 lists. |
 
-Each poster is a module `src/d_<id>_<slug>.py`. T1 and T2 share the trace layout of `src/trace.py`.
+Each poster is a module `src/d_<id>_<slug>.py`. T1 and T2 share the trace layout of `src/trace.py`, and F11 and F12
+the colours and bars of `src/tactics.py`.
 
 ## Where the content comes from
 
@@ -66,6 +73,8 @@ computed, what is framing, and what is the poster's own interpretation, with the
 | `src/papers.toml`: the paper behind each reference | this repository's own data, checked both ways against the references | `vp.load()`, F8 |
 | `src/lean-uses.json`: the uses between statements in the elaborated Lean, from an export of vp-vnp built at the pin | `LEAN_USES_SHA256`, and `tools/lean-uses/meta.json`, which records the commit and the export's hash | `vp.load()`, F9 |
 | `src/lean-modules.json`: the same uses read from the compiled modules by Lean itself, the second Lean reading | `LEAN_MODULES_SHA256`, and `tools/lean-uses/meta-modules.json` | `vp.load()`, F9 |
+| `src/lean-tactics.json`: the words that open the tactic steps of every declaration, counted from the text of every `.lean` file at the pin by the proof-posters plugin's `count-tactics.py`, rule 2 | `LEAN_TACTICS_SHA256`, and `tools/lean-tactics/meta.json`, which records the commit, the plugin's commit, the rule and the hashes; the build also hashes every `.lean` file against the hash the count recorded, and CI counts again and compares the bytes | `vp.read_tactics()`, F11, F12 |
+| `src/tactic-families.toml`: the families the words are sorted into, a copy of the plugin's `families.toml` | its hash, which `src/lean-tactics.json` records | `vp.read_tactics()`, F11, F12 |
 
 Which reading a poster draws: every poster that draws uses between statements, or the Lean under one (F1, F3, F4,
 F5, R2, R3, T1, T2), reads the elaborated Lean (`src/lean-uses.json`, Phase 2: an export of vp-vnp built once at the
@@ -109,6 +118,8 @@ records and the sources no longer have.
 | F8 | the number of references and citations (`N_REFS`, `N_CITATIONS`); where each reference is cited (`CITED`); that every reference has an entry in `src/papers.toml` and every entry names a reference (with `vp.load`), each with a url or a note saying why not |
 | F9 | the export's counts (`LEAN_COUNTS`); the uses only the text shows (`TEXT_ONLY`, none) and those the two give different kinds (`KIND_DIFFERS`, none); the uses only the Lean shows (`EXPORT_ONLY`) and the helper outside Paper behind each (`OUTSIDE`); the uses between sections the Lean adds (`SECTIONS_ADDED`); the second Lean reading's counts (`MODULES_COUNTS`), that the two Lean readings give the same uses (`READINGS_DIFFER`, none), the export rule's false and missed constants (`RULE_FALSE`, `RULE_MISSED`), and where they find different declarations under a statement (`UNDER_DIFFERS`) |
 | F10 | the files, lines and declarations of each library and each directory (`GROUPS`); not each file's, so a declaration renamed or replaced within a directory is not caught |
+| F11 | the count's totals (`TOTALS`); the steps of each family, and their order (`COUNTS`); the twelve words used most (`TOP`); every `sorry`, `admit`, `native_decide` and left-in step, by file and declaration (`FINDINGS`), that each restates a theorem `Solution.lean` proves, and that no file imports `Challenge`; the words no family holds and their steps, sorted by hand into tactics (`LACKING`) and misread names (`MISREAD`); the sentences quoted from vp-vnp's README and the line that makes `entries` a tactic (`QUOTED`), and that one file alone uses it. Not checked: what a tactic did; the `sorry` steps against the axioms of the built Lean |
+| F12 | files, declarations with a tactic block and steps per library and directory (`GROUPS`); the declarations by their steps (`HISTOGRAM`); the five with the most (`LONGEST`); the steps of each statement's own theorems, and the declarations, tactic blocks and steps under it (`STEPS_UNDER`); the declarations with a tactic block that F10 does not list (`UNNAMED`, instances with no name) and those the count names by line (`NOT_NAMED`); the file the count read that F10 leaves out, which must hold no step (`OUTSIDE`) |
 
 The build also fails, on any poster, if:
 
@@ -117,6 +128,10 @@ The build also fails, on any poster, if:
   `PAPER_FACTS_SHA256`, or `tools/paper-facts/meta.json` does not record the pinned commit and hashes;
 - `src/lean-uses.json` or `src/lean-modules.json` does not hash to its pin (`LEAN_USES_SHA256`,
   `LEAN_MODULES_SHA256`), or its meta file does not record `FM_COMMIT` and that hash;
+- on F11 and F12: `src/lean-tactics.json` does not hash to `LEAN_TACTICS_SHA256`; its commit is not `FM_COMMIT`, or
+  its rule and families file are not those `tools/lean-tactics/meta.json` records; `src/tactic-families.toml` does not
+  have the hash the count recorded; a `.lean` file of the folder is not one the count read, with the hash it
+  recorded; or the count's declarations and words do not sum to its totals;
 - a Table 3 name is declared by no file;
 - a declaration name is used twice outside `Challenge.lean`;
 - a Lean file is outside the seven libraries;
@@ -186,7 +201,9 @@ anchors did not move needs no second run.
 To move the posters to a newer formal-math, bump `FM_COMMIT` in `src/vp.py`, regenerate, and fix whatever the checks
 report by recording what the source now says (proof-posters:moving-pins). A new `paper.pdf` stops the build on
 `PAPER_SHA256` until `src/paper-facts.json` is read again (`tools/paper-facts/README.md`), and a moved pin stops it on
-`LEAN_USES_SHA256` and `LEAN_MODULES_SHA256` until the Lean files are rebuilt (`tools/lean-uses/README.md`).
+`LEAN_USES_SHA256` and `LEAN_MODULES_SHA256` until the Lean files are rebuilt (`tools/lean-uses/README.md`), and on
+`LEAN_TACTICS_SHA256` until the tactic steps are counted again, which takes a second
+(`tools/lean-tactics/README.md`).
 
 The source is the vp-vnp folder of a formal-math checkout: `../vp-np` by default, or the folder `VP_VNP` names.
 
@@ -197,7 +214,10 @@ formal-math at `FM_COMMIT`, regenerates every poster with Python 3.12, and fails
 or `ERROR`, if any committed SVG differs from the regenerated one, or if a poster is regenerated that is not
 committed. It then runs the proof-posters plugin's checks from riemann-diagrams at `PROOF_POSTERS_COMMIT`
 (proof-posters 0.5.0): `check-expectations.py --strict` (every recorded name is a literal, assigned once and read),
-`check-links.py` (every link lands) and `determinism.py` (two rounds, `PYTHONHASHSEED` 0 and 1, the same bytes). So a
+`check-links.py` (every link lands) and `determinism.py` (two rounds, `PYTHONHASHSEED` 0 and 1, the same bytes). It
+also runs `tools/lean-tactics/count.py --check`, which counts the tactic steps again with the plugin's
+`count-tactics.py` at that commit and fails unless `src/lean-tactics.json`, `src/tactic-families.toml` and
+`tools/lean-tactics/meta.json` are the bytes it gives: the one derived file CI can rebuild, since it needs no Lean. So a
 pull request that moves the pin without regenerating fails, and one that regenerates passes.
 `.github/workflows/sources.yml` runs daily and fails when formal-math's main has commits after `FM_COMMIT` that touch
 vp-vnp, or when the pin is no longer on main; it only reports.
@@ -213,14 +233,18 @@ vp-vnp, or when the pin is no longer on main; it only reports.
 | `src/fonts/`, `src/metrics.py` | the Noto faces every poster embeds, and their advance widths (see Fonts, below) |
 | `src/d_*.py` | one module per poster, holding what it expects the sources to say |
 | `src/trace.py` | the trace poster: one chain of uses as cards, for T1 and T2 |
+| `src/tactics.py` | the families' colours, and the bars F11 and F12 draw |
 | `src/paper-facts.json` | the facts of the paper, written by `tools/paper-facts/extract.py` |
 | `src/lean-uses.json` | the uses between statements in the elaborated Lean, written by `tools/lean-uses/read_export.py` (Phase 2) |
 | `src/lean-modules.json` | the same uses read from the compiled modules, the second Lean reading (`tools/lean-uses/`) |
+| `src/lean-tactics.json` | the tactic steps of every declaration, counted from the source text, written by `tools/lean-tactics/count.py` from the plugin's `count-tactics.py` (Phase 5) |
+| `src/tactic-families.toml` | the families the steps are sorted into: the plugin's `families.toml`, copied by the same tool |
 | `src/papers.toml` | the paper behind each reference, with how it was found (proof-posters:linking-papers); this repository's own data |
 | `TEXT.md` | what on a poster is quoted, computed, framing or its own |
 
-`lib.py`, `metrics.py` and `tools/build-fonts.py` are taken from riemann-diagrams (Apache-2.0, same author). `lib.py`
-differs in the brand, the date, the order in which a link finds a poster's card (`HOME_ORDER`), and has no map mode.
+`lib.py`, `metrics.py` and `tools/build-fonts.py` are taken from riemann-diagrams (Apache-2.0, same author),
+`tactics.py` is adapted from its file of that name, and `tactic-families.toml` is its plugin's file, unchanged.
+`lib.py` differs in the brand, the date, the order in which a link finds a poster's card (`HOME_ORDER`), and has no map mode.
 
 ## Fonts
 
@@ -252,10 +276,13 @@ The fonts are under the SIL Open Font License 1.1, Copyright 2022 The Noto Proje
   [lean4export](https://github.com/leanprover/lean4export) (`tools/lean-uses/README.md`).
 * **The papers F8 links to** were found through Crossref and zbMATH Open, or by hand where they did not settle it,
   as each entry of `src/papers.toml` records.
+* **The count of tactic steps** on F11 and F12 is made by the proof-posters plugin's `count-tactics.py`, and the
+  families are its `families.toml`: the plugin's grouping, not Lean's and not the paper's.
 * **The method**, the proof-posters plugin, and the drawing library are from
   [riemann-diagrams](https://github.com/scottcochran/riemann-diagrams), by the same author as this repository.
 * **The Noto fonts** every poster embeds are Copyright 2022 The Noto Project Authors, under the SIL Open Font
   License 1.1 (`src/fonts/OFL.txt`).
 
 A poster here says nothing of its own about whether the proof or its formalization is correct. They are read from
-the source text, the paper and an export of the built Lean; the posters build no Lean themselves.
+the source text, the paper and an export of the built Lean; the posters build no Lean themselves. A count of
+tactic steps says how a proof is written, not that it is right, and not how hard it was.

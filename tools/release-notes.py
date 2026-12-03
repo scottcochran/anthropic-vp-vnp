@@ -4,7 +4,7 @@
     python3 tools/release-notes.py TAG pins.json diagrams/manifest.json > notes.md
 
 The notes carry what a reader needs to check a citation of a poster (PLAN.md, "Releases"): the tag message, which
-opens with the kind of move; the pin and the four pinned hashes, with a link to the commit the pin resolves to; one
+opens with the kind of move; the pin and the five pinned hashes, with a link to the commit the pin resolves to; one
 row per poster with its card and arrow counts, so that what moved between releases can be read without opening the
 SVGs; and the workflow run that regenerated and checked the posters at the tag. Adapted from riemann-diagrams'
 tools/release-notes.py. Standard library only.
@@ -27,7 +27,8 @@ def main(tag, pins_path, manifest_path):
     out.append(f"| vp-vnp-posters | `{tag}`, [{pins['generator']['commit'][:10]}]({pins['generator']['url']}) |")
     out += ["", "`PAPER_SHA256` is the paper's PDF; `PAPER_FACTS_SHA256` the facts read from it; `LEAN_USES_SHA256` "
             "and `LEAN_MODULES_SHA256` the uses read from the built Lean, from its export and from its compiled "
-            "modules. Each derived file's `meta` in the tree records what it was read from.", "",
+            "modules; `LEAN_TACTICS_SHA256` the tactic steps counted from the source text. Each derived file's "
+            "`meta` in the tree records what it was read from.", "",
             f"Regenerated with Python {pins['python']}; the generator uses the standard library only.", "",
             "## The posters", "", "| Id | Poster | Cards | Arrows | File |", "|---|---|---:|---:|---|"]
     for k, v in json.load(open(manifest_path, encoding="utf-8")).items():
