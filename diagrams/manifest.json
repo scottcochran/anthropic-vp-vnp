@@ -732,6 +732,24 @@
   "links": 1090,
   "links_out": 85
  },
+ "F11": {
+  "file": "F11-tactics-2026.11.25.svg",
+  "title": "How the proof is written: the tactic steps of vp-vnp's Lean source, by family and by word",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 9
+ },
+ "F12": {
+  "file": "F12-tactic-areas-2026.11.25.svg",
+  "title": "Where the tactics are: the steps of vp-vnp's Lean source by library, directory, file and statement, and how long its proofs run",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 196
+ },
  "R1": {
   "file": "R1-main-theorems-2026.11.25.svg",
   "title": "What is claimed: the five theorems Comparator checks, the definitions they are stated with, and the statements of the paper they are proved from",

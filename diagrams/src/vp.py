@@ -57,6 +57,11 @@ LEAN_USES_SHA256 = "b9e1d12356a1d1ef42e972556267f3ccd4eedf86a913d4de517cb9aa3148
 # (tools/lean-uses/ReadModules.lean, read_modules.py), which F9 checks against the first; meta-modules.json beside.
 LEAN_MODULES_SHA256 = "2fa32a4e2ef6424d4257d64940edde9fb3aa50da2330ae17817fab7c27f9ef40"
 
+# diagrams/src/lean-tactics.json, the tactic steps written in the source, counted from its text at FM_COMMIT by the
+# proof-posters plugin's count-tactics.py (tools/lean-tactics/count.py); tools/lean-tactics/meta.json records the
+# commit, the plugin's commit, the rule's number and the hashes. Nothing is elaborated: F11 and F12 say so.
+LEAN_TACTICS_SHA256 = "02c5ed5515261f3db963b146cfe62277253ad49812a2281aa54aa71758cc8a17"
+
 VP = pathlib.Path(os.environ.get("VP_VNP") or ROOT.parent / "vp-np")
 
 LIBRARIES = ("Statement", "Challenge", "Solution", "Paper", "Nc", "NS1", "Ov")
@@ -413,6 +418,78 @@ def load(lean=True):
     s.lean_modules = json.loads(mod_path.read_text(encoding="utf-8"))
     s.lean_modules_meta = mmeta
     return s
+
+
+def read_tactics(s):
+    """src/lean-tactics.json, checked and joined to the declarations the posters read: the tactic steps written in the
+    source, counted from its text by the proof-posters plugin's count-tactics.py (tools/lean-tactics/count.py). The
+    file's hash is LEAN_TACTICS_SHA256; its commit is FM_COMMIT; its rule and families file are the meta file's; the
+    families file is src/tactic-families.toml, by its hash; and every `.lean` file of the folder is one it read, with
+    the hash it recorded, so the count is of the text the other posters read. Returns an object with:
+
+      totals, about, meta   as the file and tools/lean-tactics/meta.json give them
+      table                 the families file: family -> {say, tactics}, in its order
+      family                word -> its family, for every word of the table
+      words                 word -> steps, over every word seen, in a family or not
+      attributes            attribute -> times written
+      never_seen            the table's words the source never uses
+      files                 path -> the steps of the file
+      decls                 one entry per declaration with a tactic block, in path and line order: file, line, name
+                            and kind as the count names them, words (word -> steps), steps, families (family ->
+                            steps, with "unclassified"), and decl, the declaration vp.load read at that file and
+                            line, or None (an instance with no name, which vp.load does not count)
+
+    Nothing here is elaborated: a step is the word that opens it."""
+    path = SRC / "lean-tactics.json"
+    if sha256(path) != LEAN_TACTICS_SHA256:
+        raise ValueError(f"src/lean-tactics.json hashes to {sha256(path)}, pinned {LEAN_TACTICS_SHA256}: rebuild it "
+                         "(tools/lean-tactics/README.md) or re-read it and bump the pin")
+    meta = json.loads((ROOT / "tools" / "lean-tactics" / "meta.json").read_text(encoding="utf-8"))
+    if meta["fm_commit"] != s.full or meta["output_sha256"] != LEAN_TACTICS_SHA256:
+        raise ValueError("tools/lean-tactics/meta.json does not record FM_COMMIT and the pinned hash of "
+                         "src/lean-tactics.json")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    about = raw["about"]
+    if about["commit"] != s.full or about["lean_files_differ_from_commit"] or about["rule"] != meta["rule"] \
+            or about["families_sha256"] != meta["families_sha256"]:
+        raise ValueError("src/lean-tactics.json is not a count of FM_COMMIT by the rule and the families file "
+                         "tools/lean-tactics/meta.json records")
+    fam_path = SRC / "tactic-families.toml"
+    if sha256(fam_path) != about["families_sha256"]:
+        raise ValueError(f"src/tactic-families.toml hashes to {sha256(fam_path)}, the count was sorted by "
+                         f"{about['families_sha256']}")
+    here = {p.relative_to(VP).as_posix(): sha256(p) for p in sorted(VP.rglob("*.lean")) if ".lake" not in p.parts}
+    counted = {f: e["sha256"] for f, e in raw["files"].items()}
+    if here != counted:
+        diff = sorted(set(here.items()) ^ set(counted.items()))
+        raise ValueError(f"src/lean-tactics.json was counted from other files than vp-vnp's at FM_COMMIT: "
+                         f"{sorted({f for f, _ in diff})[:6]}")
+    t = Source()
+    t.about, t.meta, t.totals = about, meta, raw["totals"]
+    t.table = tomllib.loads(fam_path.read_text(encoding="utf-8"))["families"]
+    t.family = {w: f for f, e in t.table.items() for w in e["tactics"]}
+    t.words = dict(raw["tactics"], **raw["unclassified"])
+    t.unclassified = raw["unclassified"]
+    t.attributes, t.never_seen = raw["attributes"], raw["never_seen"]
+    if {f: n for f, n in raw["families"].items()} != \
+            {f: n for f in t.table if (n := sum(c for w, c in raw["tactics"].items() if t.family[w] == f))}:
+        raise ValueError("src/lean-tactics.json: the steps by family are not the sums of its words by "
+                         "src/tactic-families.toml")
+    at = {(d["file"], d["line"]): d for d in list(s.decls.values()) + list(s.challenge.values())}
+    t.decls, t.files = [], {}
+    for f in sorted(raw["files"]):
+        t.files[f] = 0
+        for x in raw["files"][f]["declarations"]:
+            fams = collections.Counter()
+            for w, n in x["steps"].items():
+                fams[t.family.get(w, "unclassified")] += n
+            steps = sum(x["steps"].values())
+            t.files[f] += steps
+            t.decls.append({"file": f, "line": x["line"], "name": x["name"], "kind": x["kind"], "words": x["steps"],
+                            "steps": steps, "families": dict(fams), "decl": at.get((f, x["line"]))})
+    if sum(d["steps"] for d in t.decls) != t.totals["steps"] or len(t.decls) != t.totals["declarations_with_by"]:
+        raise ValueError("src/lean-tactics.json: its declarations do not sum to its totals")
+    return t
 
 
 def closure(s, key):

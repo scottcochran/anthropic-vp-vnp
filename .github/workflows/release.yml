@@ -71,15 +71,15 @@ jobs:
           fm=$(pin FM_COMMIT)
           fmfull=$(gh api "repos/anthropics/formal-math/commits/$fm" -q .sha)
           python3 - "$tag" "$fm" "$fmfull" "$(pin PAPER_SHA256)" "$(pin PAPER_FACTS_SHA256)" "$(pin LEAN_USES_SHA256)" \
-              "$(pin LEAN_MODULES_SHA256)" <<'PY' > stage/pins.json
+              "$(pin LEAN_MODULES_SHA256)" "$(pin LEAN_TACTICS_SHA256)" <<'PY' > stage/pins.json
           import json, os, platform, sys
-          tag, fm, fmfull, paper, facts, uses, mods = sys.argv[1:]
+          tag, fm, fmfull, paper, facts, uses, mods, tactics = sys.argv[1:]
           sha, srv, repo, run = (os.environ[k] for k in ("GITHUB_SHA", "GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
           print(json.dumps({
             "tag": tag,
             "formal_math": {"pin": fm, "commit": fmfull, "url": f"https://github.com/anthropics/formal-math/tree/{fmfull}/vp-vnp"},
             "hashes": {"PAPER_SHA256": paper, "PAPER_FACTS_SHA256": facts, "LEAN_USES_SHA256": uses,
-                       "LEAN_MODULES_SHA256": mods},
+                       "LEAN_MODULES_SHA256": mods, "LEAN_TACTICS_SHA256": tactics},
             "generator": {"commit": sha, "url": f"{srv}/{repo}/commit/{sha}"},
             "python": platform.python_version(),
             "run": {"id": run, "url": f"{srv}/{repo}/actions/runs/{run}"},

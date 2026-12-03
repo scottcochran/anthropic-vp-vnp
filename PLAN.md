@@ -246,7 +246,7 @@ Counts that open nothing:
    Each opens a block naming the keys it counts, each key to its row. The blocks are computed from `CITED` and the
    years, and they add no new recorded list. Medium.
 5. **F3's "Under it 947 declarations, 12290 lines"** (its 7 note cards) **and "13729 lines, 1076 declarations"** (the
-   64 bars of its band on the Lean under each statement). Opens a new poster, F11 `under`, which does not exist
+   64 bars of its band on the Lean under each statement). Opens a new poster, F13 `under`, which does not exist
    yet: per statement, the files of vp-vnp its declarations lie in, with how many each, every file linked to its F10
    row (993 entries over the 65 statements, at most 99 for Theorem J.3's 1,076 declarations). Read from
    `src/lean-uses.json` (`under`). It would record the files under each statement, compared both ways. It does not
@@ -285,11 +285,54 @@ card opens its list or is in item 13; the audit that measured the 168 (anchors n
 runs as a script beside `check-links.py`, so that a new poster cannot leave a target unreached without someone
 deciding it. Steps 1 to 4 and 6 to 9 are a PATCH together; step 5 is a MINOR.
 
+## Phase 5: F11 `tactics` and F12 `tactic-areas`, how the proof is written (2026.12.03)
+
+Done before Phase 4, which is still planned. proof-posters 0.5.0 added the skill reading-tactics, whose
+`count-tactics.py` counts the words that open tactic steps in a Lean source's text by a lexical rule (rule 2), and
+sorts them into twelve families. The two posters draw that count for vp-vnp, as riemann-diagrams' F11 and F12 draw it
+for the Riemann Hypothesis proof.
+
+What they show. F11: the steps by family and by word, the `sorry` steps and that no search was left in, and the words
+no family holds. F12: the steps by library, directory and file, how many steps a tactic block runs to, the longest
+declarations, the steps under each numbered statement, and the count's declarations against F10's. What they do not:
+what a tactic did, a tactic run inside another, a proof written as a term, where a tactic comes from, or anything
+about difficulty. Nothing is elaborated.
+
+Decided:
+
+- **The count is a derived file, and CI makes it again.** `diagrams/src/lean-tactics.json` is the script's output byte
+  for byte, pinned as `LEAN_TACTICS_SHA256`, written by `tools/lean-tactics/count.py` with a copy of the plugin's
+  families file and a meta file. Unlike the files read from a build of the Lean, it takes a second to make and needs
+  no Lean, so `posters.yml` runs `count.py --check` with the plugin at `PROOF_POSTERS_COMMIT` and fails on a byte
+  that differs. The build itself does not run the plugin, which is not in this repository; it hashes every `.lean`
+  file against the hash the count recorded.
+- **The families are the plugin's, as shipped**, so that these posters and riemann-diagrams' are sorted by one
+  grouping (sha256 `5aaf191244db…`). The 10 tactics it lacks stay among the words no family holds, and F11 lists
+  them.
+- **The ids are F11 and F12**, as on riemann-diagrams. The poster Phase 4's step 5 plans, `under`, is now F13.
+- **A declaration is joined by file and line**, not by name: the count names 2 declarations by their line, since
+  their names open with a Greek letter, and lists 14 instances with no name that F10 does not.
+- **`pins.json` gains a fifth hash**, `LEAN_TACTICS_SHA256` (`release.yml`, `tools/release-notes.py`); the releases
+  up to v0.2.1 record four.
+
+Done: the count is of 324 files, 4,656 declarations by its rule, 2,958 with a tactic block, 45,647 steps: 45,404 in
+a family and 243 under 79 words in none; 5 `sorry`, all in `Challenge.lean`; no left-in step. Each of the 79 words was
+opened in the source: 10 are tactics the grouping lacks (103 steps) and 69 are names the rule misreads (140 steps).
+Four declarations were counted by eye and found as the file has them, none with more than 14 steps
+(`tools/lean-tactics/README.md`). F11 builds 3,683 px tall and 372 kB, with 66 links; F12 6,860 px tall and 536 kB,
+with 327 links; neither has an anchor, and no other poster links to them. The other 15 posters are byte-identical. No
+WARNING; `check-expectations.py --strict` (17 modules, 80 expectations under 72 names), `check-links.py` (9,468
+links: 1,670 to another poster, 1,797 within a poster, 5,869 to formal-math, 132 to papers) and `determinism.py`
+pass, from the plugin at `3306a66`; `count.py --check` passes against the default checkout and against a sparse
+checkout of vp-vnp alone, as CI makes one. Both posters were looked at in both themes, light by `rsvg-convert` and
+dark in headless Chrome. Not done: no link was clicked in a browser, as Phase 3's were; `posters.yml` with its new
+step has not run. Two posters are added, so the next release is a MINOR.
+
 ## Releases
 
 A release is a version tag, `vMAJOR.MINOR.PATCH`, annotated and signed, on `main`, pushed by the custodian
 (scottcochran) and never moved, re-pointed, deleted or re-created; a release found wrong gets a successor. On the tag,
-`.github/workflows/release.yml` runs the posters check, writes `pins.json` (the formal-math commit, the four pinned
+`.github/workflows/release.yml` runs the posters check, writes `pins.json` (the formal-math commit, the five pinned
 hashes, the run) and `SHA256SUMS`, and publishes every poster's SVG with notes from `tools/release-notes.py`
 (proof-posters:cutting-releases). Each release is then published by `.github/workflows/pages.yml` to the Pages site,
 https://scottcochran.github.io/anthropic-vp-vnp/, which serves one release at a time, checked against its

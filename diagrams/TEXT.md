@@ -12,7 +12,9 @@ fifth, a transcription.
    the sources. Each module records the same values as literals, and the build compares the two.
 3. **Framing.** Titles, "How to read it", headings, legends, and the "Not checked here" notes. Among them, the one
    caveat every poster carries (`vp.NOT_BUILT`): nothing is built or elaborated, and a card says what a statement is,
-   not that it is proved. F2's "Holds" lines are marked as the poster's own words.
+   not that it is proved. F2's "Holds" lines are marked as the poster's own words. On F11 and F12 a family's name,
+   and the sentence "The grouping says …" on each of F11's family cards, are not the posters' words and not Lean's:
+   they are the proof-posters plugin's `families.toml`, copied as `src/tactic-families.toml`, and the cards say so.
 4. **Interpretations**, in an amber card or in a key, worded from the data:
    - F2, "Paper is not only the top of the proof": computed from the imports and guarded by `UPWARD`.
    - R2's key, "Table 1": a section's statements may use another section's definitions only through Lean predicates
@@ -35,6 +37,21 @@ fifth, a transcription.
    - F9's four cards: computed from `src/lean-uses.json`, `src/lean-modules.json` and the text reading, and guarded by
      `EXPORT_ONLY`, `OUTSIDE`, `TEXT_ONLY`, `KIND_DIFFERS`, `SECTIONS_ADDED`, `MODULES_COUNTS`, `READINGS_DIFFER`,
      `RULE_FALSE`, `RULE_MISSED` and `UNDER_DIFFERS`.
+   - F11, band 6, "the 10 that are tactics" and "the 69 that are not": this repository's reading of each word no
+     family holds, made by opening a line of the source for each on 2026-12-03 (`tools/lean-tactics/README.md`) and
+     recorded as `LACKING` and `MISREAD`. The build checks that these are exactly the unclassified words with these
+     steps, not that the sorting is right. The three kinds of misreading the card names are the kinds seen on the
+     lines opened, not a classification of all 69. That `entries` is the project's own is read at build time
+     (`QUOTED`).
+   - F11, "Counted by eye": four declarations counted by hand on the same day. Nothing guards the sentence but the
+     pin: a new count means counting again or dropping it.
+   - F11, band 5, "Each restates a theorem that `Solution.lean` proves under the same name, and no file imports
+     `Challenge`": computed, and guarded by `FINDINGS` and two comparisons beside it. "The check that counts is not
+     this one" says what the poster does not check: the axioms.
+   - F12, band 6: the declarations under a statement are the elaborated Lean's (`src/lean-uses.json`), and their
+     steps are the text's. The sentence that a step under a statement need not be needed for it is a caveat on the
+     method, guarded by nothing. F12's "What the join found" is computed, and guarded by `UNNAMED`, `NOT_NAMED` and
+     `OUTSIDE`.
 5. **A transcription.** F4's boxes and arrows (`BOXES`, `ARROWS`) are this repository's reading of Figure 1 as
    rendered (p. 5), since the PDF's text has the figure's words but not its arrows. The words in its boxes are this
    poster's short wording. What the build checks: that the transcription uses exactly the Lean names the figure
@@ -49,3 +66,8 @@ the passage is kept as pypdf reads it. In a formula the spacing is PyMuPDF's, no
 **Inferred relations.** Every use between statements a poster draws, and so every use between sections marked
 "Lean", and the Lean under a statement on F3 and F5, is read from the elaborated Lean (`src/lean-uses.json`); only F9
 draws the text reading, to compare. F1 and R2 record every use.
+
+**Tactic steps.** F11 and F12 count words, not acts. A step is the word that opens it in the source text, found by
+rule 2 of the plugin's `count-tactics.py`, whose docstring states the rule and where it is wrong; a tactic run
+inside another, a macro's expansion and a proof written as a term are not counted. No number on either poster says
+what a tactic did, how hard a proof is, or that it is correct.

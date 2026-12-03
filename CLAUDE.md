@@ -16,7 +16,9 @@ and done.
 4. The output is deterministic, and CI fails on the first byte that differs.
 5. The posters build no Lean. Uses between statements are read from the source text, and the posters say so; F9
    checks that reading against `diagrams/src/lean-uses.json`, read once from an export of the built Lean outside the
-   build (`tools/lean-uses/README.md`) and pinned by its hash (`LEAN_USES_SHA256`).
+   build (`tools/lean-uses/README.md`) and pinned by its hash (`LEAN_USES_SHA256`). The tactic steps F11 and F12 draw
+   are counted from the source text by the plugin's `count-tactics.py` into `diagrams/src/lean-tactics.json`
+   (`tools/lean-tactics/README.md`), pinned as `LEAN_TACTICS_SHA256`; CI counts them again.
 6. Standard library only for the posters, on Python 3.12+. The one exception is `tools/paper-facts/extract.py`,
    which uses pypdf and PyMuPDF and runs outside the build.
 
@@ -45,7 +47,8 @@ It reads this repository's paths from `proof-posters.toml`. The poster recipe is
 | Skill | When |
 |---|---|
 | `proof-posters:recording-expectations` | the method for any poster: read, record, compare both ways, four kinds of sentence, deterministic |
-| `proof-posters:moving-pins` | formal-math moved; `FM_COMMIT`, `PAPER_SHA256`, `PAPER_FACTS_SHA256` or `LEAN_USES_SHA256` fails |
+| `proof-posters:moving-pins` | formal-math moved; `FM_COMMIT`, `PAPER_SHA256`, `PAPER_FACTS_SHA256`, `LEAN_USES_SHA256` or `LEAN_TACTICS_SHA256` fails |
+| `proof-posters:reading-tactics` | `diagrams/src/lean-tactics.json` must be counted again (`tools/lean-tactics/README.md`), or a word no family holds must be read |
 | `proof-posters:extracting-lean-deps` | `diagrams/src/lean-uses.json` must be rebuilt (`tools/lean-uses/README.md`) |
 | `proof-posters:linking-posters` | a link lands on nothing, or a new card or row should be reachable |
 | `proof-posters:cutting-releases` | a release is due (PLAN.md, Releases), or a published one needs checking |

@@ -1,0 +1,14 @@
+{
+ "about": "The tactic steps written in vp-vnp's Lean source: the words that open them, counted from the text of every .lean file of the folder by the lexical rule of the proof-posters plugin's count-tactics.py and sorted by its families.toml. Written by tools/lean-tactics/count.py; the README beside it says how to rebuild it. No Lean was built and nothing was elaborated: a count is of words as written, not of what a tactic did.",
+ "fm_commit": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+ "plugin": "scottcochran/riemann-diagrams",
+ "plugin_commit": "3306a66270ff5464a190c77afc36368c9fe7579a",
+ "script": "plugins/proof-posters/skills/reading-tactics/scripts/count-tactics.py",
+ "script_sha256": "d7fa6786fa3542e798fc43b4890388a1653c04dafdfc3dc3a5bb12aa2295b82a",
+ "rule": 2,
+ "families": "plugins/proof-posters/skills/reading-tactics/references/families.toml",
+ "families_sha256": "5aaf191244dbd91ccfa7f51f97f30075cf68d322239681e4b66da1aa700b0d3b",
+ "families_copy": "diagrams/src/tactic-families.toml",
+ "output": "diagrams/src/lean-tactics.json",
+ "output_sha256": "02c5ed5515261f3db963b146cfe62277253ad49812a2281aa54aa71758cc8a17"
+}
